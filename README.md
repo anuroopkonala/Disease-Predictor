@@ -1,13 +1,13 @@
-# 🩺 End-to-End Medical Disease Prediction Pipeline
+# End-to-End Medical Disease Prediction Pipeline
 
-An end-to-end machine learning pipeline built to predict three major medical conditions: **Diabetes**, **Heart Disease**, and **Parkinson's Disease**. Using public datasets, the pipeline performs robust data cleaning, custom clinical feature engineering, hyperparameter tuning, probability calibration for clinical utility, model explainability (SHAP), and serialization for deployment.
+An end-to-end machine learning pipeline built to predict three major medical conditions: Diabetes, Heart Disease, and Parkinson's Disease. Using public datasets, the pipeline performs data cleaning, custom feature engineering, hyperparameter tuning, probability calibration for clinical utility, model explainability (SHAP), and serialization for deployment.
 
 ---
 
-## 🚀 Key Pipeline Features
+## Key Pipeline Features
 
-1. **Robust Preprocessing & Cleaning**:
-   - **Diabetes (PIMA)**: Identifies and replaces invalid biological zeros (e.g., zero blood pressure or insulin) with `NaN`, followed by class-specific median imputation and IQR-based winsorization (outlier clipping).
+1. **Robust Preprocessing and Cleaning**:
+   - **Diabetes (PIMA)**: Identifies and replaces invalid biological zeros (such as zero blood pressure or insulin) with NaN, followed by class-specific median imputation and IQR-based winsorization (outlier clipping).
    - **Heart Disease (Cleveland)**: Handles missing data and ensures clinical-grade data consistency.
    - **Parkinson's**: Leverages Z-score profiling to flag anomalies and clips extreme feature values using percentile thresholds (1st and 99th percentiles).
 2. **Clinical Feature Engineering**:
@@ -15,26 +15,26 @@ An end-to-end machine learning pipeline built to predict three major medical con
    - **Heart Disease**: Computes age-cholesterol ratio, heart rate reserve percentage, and ST depression times age.
    - **Parkinson's**: Calculates jitter/shimmer averages and voice disorder scores based on acoustic metrics.
 3. **Class Imbalance Management**:
-   - Implements **SMOTE** (Synthetic Minority Over-sampling Technique) on training splits to balance target class representations without leaks into validation/test splits.
+   - Implements SMOTE (Synthetic Minority Over-sampling Technique) on training splits to balance target class representations without leaks into validation/test splits.
 4. **Comprehensive Model Comparison**:
-   - Evaluates **Logistic Regression**, **Support Vector Machines (SVM)**, **Random Forest**, and **Gaussian Naive Bayes**.
-   - Optimizes performance via `GridSearchCV` and `RandomizedSearchCV` with Stratified 5-Fold Cross Validation.
+   - Evaluates Logistic Regression, Support Vector Machines (SVM), Random Forest, and Gaussian Naive Bayes.
+   - Optimizes performance via GridSearchCV and RandomizedSearchCV with Stratified 5-Fold Cross Validation.
 5. **Clinical Probability Calibration**:
-   - Utilizes `CalibratedClassifierCV` (isotonic regression) to align model prediction probabilities with actual risk rates, vital for trust in clinical settings.
+   - Utilizes CalibratedClassifierCV (isotonic regression) to align model prediction probabilities with actual risk rates, vital for trust in clinical settings.
 6. **Model Interpretability (Explainability)**:
-   - Uses **SHAP (SHapley Additive exPlanations)** values (`TreeExplainer`) and Gini feature importances to provide transparency for individual patient assessments.
+   - Uses SHAP (SHapley Additive exPlanations) values (TreeExplainer) and Gini feature importances to provide transparency for individual patient assessments.
 7. **Clinical Decision Support System (CDSS)**:
-   - Stratifies risks into high confidence ($P \geq 0.75$), uncertain ($0.50 \leq P < 0.75$), and low confidence ($P < 0.50$) bands to support physicians.
-8. **Serialized Inference & Deployment**:
-   - Serializes trained pipelines (scalers, feature configurations, and calibrated models) using `joblib` for clean production deployment.
+   - Stratifies risks into high confidence (P >= 0.75), uncertain (0.50 <= P < 0.75), and low confidence (P < 0.50) bands to support physicians.
+8. **Serialized Inference and Deployment**:
+   - Serializes trained pipelines (scalers, feature configurations, and calibrated models) using joblib for clean production deployment.
 
 ---
 
-## 📊 Model Performance & Test Results
+## Model Performance and Test Results
 
-The pipeline automatically selects the best classifier for each disease based on cross-validation and validation set AUC. The **Random Forest Classifier** emerged as the champion model for all three datasets.
+The pipeline automatically selects the best classifier for each disease based on cross-validation and validation set AUC. The Random Forest Classifier emerged as the champion model for all three datasets.
 
-Below are the final evaluation metrics on held-out **Test Sets**:
+Below are the final evaluation metrics on held-out Test Sets:
 
 | Disease | Champion Model | Test AUC | Test F1-Score | Test Accuracy |
 | :--- | :--- | :---: | :---: | :---: |
@@ -49,7 +49,7 @@ Below are the final evaluation metrics on held-out **Test Sets**:
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 ├── medical_disease_prediction.ipynb   # End-to-end ML Pipeline Jupyter Notebook
@@ -62,12 +62,12 @@ Below are the final evaluation metrics on held-out **Test Sets**:
 
 ---
 
-## 🛠️ Setup & Installation
+## Setup and Installation
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/anuroopkonala/Disease-Predictor.git
-   cd Disease-Predictor
+   git clone https://github.com/anuroopkonala/Medical-Disease-Prediction.git
+   cd Medical-Disease-Prediction
    ```
 
 2. **Install required dependencies**:
@@ -78,7 +78,7 @@ Below are the final evaluation metrics on held-out **Test Sets**:
 
 ---
 
-## 💻 How to Run Inference
+## How to Run Inference
 
 The serialized model artifacts can be easily loaded to make predictions for new patients using the helper function defined in the notebook:
 
